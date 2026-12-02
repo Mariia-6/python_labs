@@ -42,7 +42,7 @@ python -m src.lab07.bench
 ---
 
 ## Результаты бенчмарка (`data/lab07/bench.csv`)
-
+```csv
 task,n,impl,seconds
 sort,1000,bubble_sort,0.051897
 sort,1000,insertion_sort,0.022508
@@ -63,7 +63,7 @@ two_sum,1000,two_sum_brute,0.029135
 two_sum,1000,two_sum_fast,0.000194
 two_sum,10000,two_sum_brute,2.593125
 two_sum,10000,two_sum_fast,0.001720
-
+```
 ---
 
 ## Выводы
