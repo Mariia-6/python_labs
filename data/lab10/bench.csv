@@ -1,0 +1,11 @@
+task,n,impl,seconds
+queue_fifo,10000,deque (popleft),0.001338
+queue_fifo,10000,list (pop(0)),0.008972
+stack_lifo,10000,list (append/pop),0.001500
+prepend,10000,linked_list (ll_prepend),0.003221
+prepend,10000,"list (insert(0, x))",0.019874
+queue_fifo,100000,deque (popleft),0.014215
+queue_fifo,100000,list (pop(0)),1.213878
+stack_lifo,100000,list (append/pop),0.014542
+prepend,100000,linked_list (ll_prepend),0.022488
+prepend,100000,"list (insert(0, x))",1.783669
