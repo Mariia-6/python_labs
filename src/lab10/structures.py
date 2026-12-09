@@ -4,7 +4,7 @@ from typing import Any
 
 #стек (LIFO)
 
-def stack_push(st: list, item: Any) -> None:
+def stack_push(st: list, item: Any) -> None: #list - операции с прав. конца за O(1)
     st.append(item) # кладет эл-т в конец списка(на вершину стека), O(1)
 
 

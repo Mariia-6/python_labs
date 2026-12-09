@@ -1,4 +1,4 @@
-from collections import deque
+from collections import deque #двусвязный список блоков памяти для очереди(удал. сл и доб. справа за O(1))
 import timeit
 from pathlib import Path
 from src.lab04.io_txt_csv import write_csv
