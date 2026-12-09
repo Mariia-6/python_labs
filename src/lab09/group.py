@@ -93,7 +93,7 @@ def remove_student(path: str | Path, fio: str) -> int:
     return removed_count
 
 
-# **fields собирает перед-ые данные в словарь
+# **fields собирает перед-ые данные в словарь(упаковывает все переданные именованные аргументы)
 def update_student(path: str | Path, fio: str, **fields) -> bool:
     ensure_storage(path)
     if not fields:
@@ -109,7 +109,7 @@ def update_student(path: str | Path, fio: str, **fields) -> bool:
 
     for i, st in enumerate(students):
         if st["fio"].strip().lower() == target: #1й ст-т с точным ФИО
-            merged = {**st, **fields} #распаковываем старый сл-рь и поверх новые поля(перезаписывает старые)
+            merged = {**st, **fields} #распаковываем старый сл-рь и поверх новые поля(перезаписывает старые) (распаковывает 2 словаря в 1 новый, поля из fields перезаписывают старые значения из st)
             students[i] = make_student(
                 fio=merged["fio"],
                 birthdate=merged["birthdate"],

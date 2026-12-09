@@ -26,7 +26,7 @@ def print_table(students: list[dict]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="CLI для управления базой студентов (CSV)")
-    parser.add_argument( #общий флаг на пути к БД(до подкоманды)
+    parser.add_argument( #общий флаг на пути к БД(до подкоманды), добавление --path к корневому аргументу
         "--path",
         default="data/lab09/students.csv",
         help="Путь к CSV-файлу базы (по умолчанию data/lab09/students.csv)",
