@@ -9,7 +9,7 @@ class Node:
         self.next = next
 
 
-def ll_from_list(items: list) -> Node | None: #держим 2 указателя
+def ll_from_list(items: list) -> Node | None: #питоновский список в цепочку узлов, держим 2 указателя:
     head: Node | None = None #на 1й узел
     tail: Node | None = None #на последний
     for item in items:
@@ -24,7 +24,7 @@ def ll_from_list(items: list) -> Node | None: #держим 2 указателя
     return head
 
 
-def ll_to_list(head: Node | None) -> list:
+def ll_to_list(head: Node | None) -> list: #проходит по цепочке узлов(head->None) и собирает значения в список
     res: list = []
     curr = head
     while curr is not None: #добавляем curr.value в обычный список
@@ -33,7 +33,7 @@ def ll_to_list(head: Node | None) -> list:
     return res
 
 
-def ll_len(head: Node | None) -> int: #такой же проход со счетчиком, O(n)
+def ll_len(head: Node | None) -> int: #такой же проход со счетчиком(сколько всего узлов в цепочке), O(n)
     count = 0
     curr = head
     while curr is not None:
@@ -42,8 +42,8 @@ def ll_len(head: Node | None) -> int: #такой же проход со сче�
     return count
 
 
-def ll_prepend(head: Node | None, value: Any) -> Node:
-    return Node(value, head) #создает новый узел(ссыл. на старую голову), возвращает его за O(1)
+def ll_prepend(head: Node | None, value: Any) -> Node: 
+    return Node(value, head) #создает новый узел(ссыл. на старую голову) в начало перед стар.гол., возвращает новый первый узел за O(1)
 
 
 def ll_append(head: Node | None, value: Any) -> Node:
@@ -53,11 +53,11 @@ def ll_append(head: Node | None, value: Any) -> Node:
     curr = head
     while curr.next is not None: #доходим до последнего узла
         curr = curr.next
-    curr.next = new_node #O(n)
+    curr.next = new_node #цепляем нов.уз. в хвост, O(n)
     return head
 
 
-def ll_insert(head: Node | None, index: int, value: Any) -> Node:
+def ll_insert(head: Node | None, index: int, value: Any) -> Node: #нагает от начала, вклинивает нов.уз. в середниу списка, куда надо, O(n)
     if index < 0:
         raise IndexError("Индекс не может быть отрицательным")
     if index == 0:
@@ -85,14 +85,15 @@ def ll_remove(head: Node | None, value: Any) -> tuple[Node | None, bool]:
     curr = head
     while curr.next is not None:
         if curr.next.value == value: #ищем узел перед удаляемым
-            curr.next = curr.next.next #перепрыгиваем его
+            curr.next = curr.next.next #перепрыгиваем его(перекидываем ссылку пред. узла через него)
             return head, True
         curr = curr.next
 
-    return head, False
+    return head, False 
+#новая голова, True/False
 
 
-def ll_reverse(head: Node | None) -> Node | None:
+def ll_reverse(head: Node | None) -> Node | None: #разворот без новых узлов
     prev: Node | None = None
     curr = head
     while curr is not None:
@@ -103,7 +104,7 @@ def ll_reverse(head: Node | None) -> Node | None:
     return prev #prep стал новой головой развернутого списка
 
 
-def ll_repr(head: Node | None) -> str: #собирает значения всех узлов в строки
+def ll_repr(head: Node | None) -> str: #собирает значения всех узлов в строки(превращает цепочку узлов в красивую строку для вывода через print)
     parts: list[str] = []
     curr = head
     while curr is not None:
