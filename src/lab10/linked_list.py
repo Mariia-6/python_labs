@@ -2,21 +2,21 @@ from typing import Any
 
 
 class Node:
-    __slots__ = ("value", "next")
-
+    __slots__ = ("value", "next") #экономит память(не создается внутренний словарь __dict__ у каждого узла)
+#хранит значение value и ссылку на след next
     def __init__(self, value: Any, next: "Node | None" = None) -> None:
         self.value = value
         self.next = next
 
 
-def ll_from_list(items: list) -> Node | None:
-    head: Node | None = None
-    tail: Node | None = None
+def ll_from_list(items: list) -> Node | None: #держим 2 указателя
+    head: Node | None = None #на 1й узел
+    tail: Node | None = None #на последний
     for item in items:
         node = Node(item)
         if head is None:
             head = node
-            tail = node
+            tail = node #сдвигаем, строим список за O(n)
         else:
             assert tail is not None
             tail.next = node
@@ -27,13 +27,13 @@ def ll_from_list(items: list) -> Node | None:
 def ll_to_list(head: Node | None) -> list:
     res: list = []
     curr = head
-    while curr is not None:
+    while curr is not None: #добавляем curr.value в обычный список
         res.append(curr.value)
-        curr = curr.next
+        curr = curr.next #шагаем
     return res
 
 
-def ll_len(head: Node | None) -> int:
+def ll_len(head: Node | None) -> int: #такой же проход со счетчиком, O(n)
     count = 0
     curr = head
     while curr is not None:
@@ -43,7 +43,7 @@ def ll_len(head: Node | None) -> int:
 
 
 def ll_prepend(head: Node | None, value: Any) -> Node:
-    return Node(value, head)
+    return Node(value, head) #создает новый узел(ссыл. на старую голову), возвращает его за O(1)
 
 
 def ll_append(head: Node | None, value: Any) -> Node:
@@ -51,9 +51,9 @@ def ll_append(head: Node | None, value: Any) -> Node:
     if head is None:
         return new_node
     curr = head
-    while curr.next is not None:
+    while curr.next is not None: #доходим до последнего узла
         curr = curr.next
-    curr.next = new_node
+    curr.next = new_node #O(n)
     return head
 
 
@@ -65,7 +65,7 @@ def ll_insert(head: Node | None, index: int, value: Any) -> Node:
 
     curr = head
     pos = 0
-    while curr is not None and pos < index - 1:
+    while curr is not None and pos < index - 1: #шагаем до узла, после надо вставить новый
         curr = curr.next
         pos += 1
 
@@ -79,13 +79,13 @@ def ll_insert(head: Node | None, index: int, value: Any) -> Node:
 def ll_remove(head: Node | None, value: Any) -> tuple[Node | None, bool]:
     if head is None:
         return None, False
-    if head.value == value:
+    if head.value == value: #если удаляем 1й узел
         return head.next, True
 
     curr = head
     while curr.next is not None:
-        if curr.next.value == value:
-            curr.next = curr.next.next
+        if curr.next.value == value: #ищем узел перед удаляемым
+            curr.next = curr.next.next #перепрыгиваем его
             return head, True
         curr = curr.next
 
@@ -96,18 +96,18 @@ def ll_reverse(head: Node | None) -> Node | None:
     prev: Node | None = None
     curr = head
     while curr is not None:
-        nxt = curr.next
-        curr.next = prev
-        prev = curr
-        curr = nxt
-    return prev
+        nxt = curr.next #запоминаем след узел
+        curr.next = prev #разворачиваем стрелку текущего узла назад
+        prev = curr #сдвигаем prev на текущий узел
+        curr = nxt #переход к сохраненному след узлу
+    return prev #prep стал новой головой развернутого списка
 
 
-def ll_repr(head: Node | None) -> str:
+def ll_repr(head: Node | None) -> str: #собирает значения всех узлов в строки
     parts: list[str] = []
     curr = head
     while curr is not None:
         parts.append(str(curr.value))
         curr = curr.next
-    parts.append("None")
-    return " -> ".join(parts)
+    parts.append("None") #добавляет None в конец
+    return " -> ".join(parts) #склеивает

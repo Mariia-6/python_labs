@@ -8,7 +8,10 @@ from src.lab09.group import (
     update_student,
 )
 
+#консольный интерфейс
 
+
+#форм-ая табл, текст по левому кр в колонке 25 символов, gpa с 2 зн. после ,
 def print_table(students: list[dict]) -> None:
     if not students:
         print("Список студентов пуст.")
@@ -20,14 +23,15 @@ def print_table(students: list[dict]) -> None:
         print(f"{st['fio']:<25} | {st['birthdate']:<12} | {st['group']:<12} | {st['gpa']:<5.2f}")
 
 
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="CLI для управления базой студентов (CSV)")
-    parser.add_argument(
+    parser.add_argument( #общий флаг на пути к БД(до подкоманды)
         "--path",
         default="data/lab09/students.csv",
         help="Путь к CSV-файлу базы (по умолчанию data/lab09/students.csv)",
     )
-    subparsers = parser.add_subparsers(dest="cmd", required=True, help="Доступные команды")
+    subparsers = parser.add_subparsers(dest="cmd", required=True, help="Доступные команды") #обязат. подкоманды
 
     # list
     p_list = subparsers.add_parser("list", help="Показать список всех студентов")
@@ -58,7 +62,7 @@ def main() -> None:
 
     args = parser.parse_args()
 
-    try:
+    try: #ошибки вал-ции и отсут. ф. - красиво завершает CLI без красного Traceback
         if args.cmd == "list":
             print_table(list_students(args.path, sort_by=args.sort_by))
 
@@ -70,7 +74,7 @@ def main() -> None:
         elif args.cmd == "find":
             print_table(find_students(args.path, args.query))
 
-        elif args.cmd == "update":
+        elif args.cmd == "update": #словарь только из реально переданных флагов
             fields = {}
             if args.new_fio is not None:
                 fields["fio"] = args.new_fio
